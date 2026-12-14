@@ -7,20 +7,18 @@
   <title>Henrique – 1 Aninho | Convite Especial</title>
   <meta name="description" content="Uma aventura mágica está prestes a começar! Venha comemorar o primeiro aninho do Henrique.">
 
-  <!-- Prévia ao compartilhar. Se o domínio mudar, atualize as URLs abaixo. -->
+  <!-- Prévia de compartilhamento: usa a própria arte da capa já publicada -->
+  <link rel="canonical" href="https://henrique1ano.umconviteso.com.br/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://convite-henrique-1ano.vercel.app/">
+  <meta property="og:url" content="https://henrique1ano.umconviteso.com.br/">
   <meta property="og:title" content="Henrique – 1 Aninho">
   <meta property="og:description" content="Você é nosso convidado especial para essa aventura mágica!">
-  <meta property="og:image" content="https://convite-henrique-1ano.vercel.app/preview.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Convite mágico do primeiro aniversário do Henrique">
+  <meta property="og:image" content="https://henrique1ano.umconviteso.com.br/capa.png">
+  <meta property="og:image:alt" content="Capa mágica do convite do primeiro aniversário do Henrique">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Henrique – 1 Aninho">
   <meta name="twitter:description" content="Você é nosso convidado especial!">
-  <meta name="twitter:image" content="https://convite-henrique-1ano.vercel.app/preview.png">
+  <meta name="twitter:image" content="https://henrique1ano.umconviteso.com.br/capa.png">
 
   <style>
     *{box-sizing:border-box}
@@ -38,8 +36,8 @@
     #skipIntro{position:absolute;left:50%;bottom:max(3.2%,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;border:1px solid rgba(255,255,255,.65);background:rgba(5,24,65,.72);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);box-shadow:0 3px 12px rgba(0,0,0,.25);white-space:nowrap}
     #videoMessage{position:absolute;left:7%;right:7%;top:43%;z-index:19;color:#fff;text-align:center;font-size:14px;text-shadow:0 2px 6px #000;display:none}
 
-    /* Hotspots transparentes alinhados aos três ícones da arte.
-       Na imagem: confirmar à esquerda, localização no centro e presente à direita. */
+    /* Áreas transparentes sobre os botões já desenhados na arte:
+       confirmação à esquerda, localização no centro e presente à direita. */
     #confirmHotspot{left:11.5%;top:65.5%;width:25%;height:17.5%;border-radius:18%}
     #locationHotspot{left:37.5%;top:65.5%;width:25%;height:17.5%;border-radius:18%}
     #giftHotspot{left:63.5%;top:65.5%;width:25%;height:17.5%;border-radius:18%}
@@ -79,10 +77,12 @@
 <script>
   const video = document.getElementById('video');
   const videoMessage = document.getElementById('videoMessage');
+
   function showPage(id){
     document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
     document.getElementById(id).classList.add('active');
   }
+
   function goToInvite(){
     video.pause();
     showPage('invitePage');
@@ -105,7 +105,10 @@
   document.getElementById('giftHotspot').addEventListener('click', () => showPage('giftPage'));
   document.getElementById('closeGift').addEventListener('click', () => showPage('invitePage'));
   video.addEventListener('ended', () => showPage('invitePage'));
-  video.addEventListener('error', () => { videoMessage.style.display = 'block'; video.controls = true; });
+  video.addEventListener('error', () => {
+    videoMessage.style.display = 'block';
+    video.controls = true;
+  });
 </script>
 </body>
 </html>
