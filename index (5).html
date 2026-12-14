@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Henrique – 1 Aninho | Convite Especial</title>
+  <meta name="description" content="Uma aventura mágica está prestes a começar! Venha comemorar o primeiro aninho do Henrique.">
+
+  <!-- Prévia ao compartilhar o convite: substitua pelo domínio definitivo -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Henrique – 1 Aninho">
+  <meta property="og:description" content="Uma aventura mágica está prestes a começar! Você é nosso convidado especial!">
+  <meta property="og:image" content="https://SEU-DOMINIO/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Convite mágico de aniversário do Henrique">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Henrique – 1 Aninho">
+  <meta name="twitter:description" content="Você é nosso convidado especial!">
+  <meta name="twitter:image" content="https://SEU-DOMINIO/preview.png">
+
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:#071b48;font-family:Arial,sans-serif}
+    body{display:flex;justify-content:center;align-items:flex-start}
+    #app{position:relative;width:min(100vw,56.25vh);aspect-ratio:9/16;overflow:hidden;background:#071b48}
+    .page{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease}
+    .page.active{opacity:1;visibility:visible;pointer-events:auto}
+    .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hotspot,.ui-btn{position:absolute;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:10}
+    .hotspot{display:block}
+    .hotspot:active,.ui-btn:active{transform:scale(.97)}
+    #coverHotspot{inset:0}
+    #video{background:#000}
+    #skipIntro{position:absolute;left:50%;bottom:max(3.2%,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;border:1px solid rgba(255,255,255,.55);background:rgba(5,24,65,.62);color:#fff;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.2px;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 2px 8px rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent}
+    #skipIntro:active{transform:translateX(-50%) scale(.96);background:rgba(5,24,65,.78)}
+
+    /* Áreas transparentes sobre os botões já desenhados na arte.
+       Ajuste left/top/width/height se necessário após testar no celular. */
+    #locationHotspot{left:9%;top:63.5%;width:24%;height:15%;border-radius:18%}
+    #giftHotspot{left:38%;top:63.5%;width:24%;height:15%;border-radius:18%}
+    #confirmHotspot{left:67%;top:63.5%;width:24%;height:15%;border-radius:18%}
+
+    #closeGift{position:absolute;top:max(2.2%,env(safe-area-inset-top));right:3.4%;width:42px;height:42px;border-radius:999px;background:rgba(255,255,255,.92);color:#2678b7;font-size:27px;font-weight:700;line-height:42px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.22);z-index:30}
+  </style>
+</head>
+<body>
+<main id="app">
+  <!-- CAPA -->
+  <section id="coverPage" class="page active">
+    <img class="media" src="capa.png" alt="Capa do convite do Henrique">
+    <button id="coverHotspot" class="hotspot" type="button" aria-label="Abrir convite"></button>
+  </section>
+
+  <!-- VÍDEO CINEMATOGRÁFICO -->
+  <section id="videoPage" class="page">
+    <video id="video" class="media" playsinline preload="auto">
+      <source src="video.mp4" type="video/mp4">
+    </video>
+    <button id="skipIntro" type="button">Pular abertura ›</button>
+  </section>
+
+  <!-- CONVITE PRINCIPAL -->
+  <section id="invitePage" class="page">
+    <img class="media" src="convite.png" alt="Convite de aniversário do Henrique">
+    <a id="locationHotspot" class="hotspot" href="https://maps.app.goo.gl/f8LdbUXuPyoDdF8o9" target="_blank" rel="noopener" aria-label="Abrir localização"></a>
+    <button id="giftHotspot" class="hotspot" type="button" aria-label="Sugestão de presente"></button>
+    <a id="confirmHotspot" class="hotspot" href="https://wa.me/5564992934002?text=Ol%C3%A1%21%20Quero%20confirmar%20presen%C3%A7a%20na%20festa%20de%201%20aninho%20do%20Henrique." target="_blank" rel="noopener" aria-label="Confirmar presença pelo WhatsApp"></a>
+  </section>
+
+  <!-- SUGESTÃO DE PRESENTE -->
+  <section id="giftPage" class="page">
+    <img class="media" src="presente.png" alt="Sugestões de presente">
+    <button id="closeGift" class="ui-btn" type="button" aria-label="Voltar ao convite">×</button>
+  </section>
+</main>
+
+<script>
+  const video = document.getElementById("video");
+
+  function showPage(id) {
+    document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+  }
+
+  document.getElementById("coverHotspot").addEventListener("click", async () => {
+    showPage("videoPage");
+    video.currentTime = 0;
+    try {
+      await video.play();
+    } catch (error) {
+      // Se o navegador impedir a reprodução, exibe os controles para iniciar manualmente.
+      video.controls = true;
+    }
+  });
+
+  function goToInvite() {
+    video.pause();
+    showPage("invitePage");
+  }
+
+  document.getElementById("skipIntro").addEventListener("click", goToInvite);
+  document.getElementById("giftHotspot").addEventListener("click", () => showPage("giftPage"));
+  document.getElementById("closeGift").addEventListener("click", () => showPage("invitePage"));
+
+  video.addEventListener("ended", () => showPage("invitePage"));
+</script>
+</body>
+</html>
